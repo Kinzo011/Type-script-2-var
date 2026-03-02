@@ -1,0 +1,41 @@
+class LineItem {
+    protected price: number;
+    protected quantity: number;
+
+    constructor(price: number, quantity: number) {
+        this.price = price;
+        this.quantity = quantity;
+    }
+
+    total(): number {
+        return this.price * this.quantity;
+    }
+}
+
+class PartLine extends LineItem {
+    private taxRate: number;
+
+    constructor(price: number, quantity: number, taxRate: number) {
+        super(price, quantity);
+        this.taxRate = taxRate;
+    }
+
+    total(): number {
+        const baseTotal = super.total();
+        const taxAmount = baseTotal * this.taxRate;
+        return baseTotal + taxAmount;
+    }
+}
+
+const items: LineItem[] = [
+    new LineItem(10, 2), 
+    new PartLine(20, 1, 0.1) 
+];
+
+function calculateTotal(items: LineItem[]): number {
+    return items.reduce((sum, item) => sum + item.total(), 0);
+}
+
+const total = calculateTotal(items);
+console.log("Общая сумма:" ${total}); 
+  
